@@ -1247,7 +1247,7 @@ function studentHome(cfg){
  <label class="lab">${can?"새로 시작하려면 반과 이름 입력":"우리 반"}</label>
  <div class="chips" id="cls">${CLASSES.map(c=>`<button class="chip cl" data-c="${c}" aria-pressed="${S.cls===c}">${c}반</button>`).join("")}</div>
  <label class="lab" for="nm">내 이름 <span class="small">(번호 없이 이름만)</span></label>
- <input type="text" id="nm" maxlength="10" placeholder="예: 김하준" value="${esc(S.name)}" autocomplete="off">
+ <input type="text" id="nm" maxlength="10" placeholder="예: 홍길동" value="${esc(S.name)}" autocomplete="off">
  <p class="err" id="err"></p>
  <div class="row" style="margin-top:6px"><button class="big ${can?"green":""}" id="go">${can?"처음부터 새로 시작":"모험 시작!"}</button></div>
  </div><div>
@@ -1269,7 +1269,7 @@ function start(cfg){
  const nm=$("#nm").value.trim().replace(/\s+/g," ");
  if(!S.cls){$("#err").textContent="먼저 우리 반을 골라 주세요.";$("#cls").scrollIntoView({block:"center"});return}
  if(!nm){$("#err").textContent="이름을 입력해 주세요.";$("#nm").focus();return}
- if(/[0-9]/.test(nm)){$("#err").textContent="번호는 빼고 이름만 써 주세요. (예: 김하준)";$("#nm").focus();return}
+ if(/[0-9]/.test(nm)){$("#err").textContent="번호는 빼고 이름만 써 주세요. (예: 홍길동)";$("#nm").focus();return}
  S.name=nm;store.set("xe.name",nm);
  if(actx===null)tone([660],"sine",.05);
  G=newGame(nm,cfg);G.cls=S.cls;saveG();run();
